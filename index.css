@@ -1,0 +1,383 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f5f7;
+  color: #1a1a1a;
+  min-height: 100vh;
+}
+
+
+header {
+  background: #1a1a2e;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+header h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.badge {
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.badge-live {
+  background: #22c55e;
+  color: white;
+}
+.badge-stopped {
+  background: #6b7280;
+  color: white;
+}
+
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 1rem 1.25rem;
+}
+.card h3 {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+
+.controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  background: white;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e5e7eb;
+}
+
+button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    transform 0.1s;
+}
+button:active {
+  transform: scale(0.97);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: #1a1a2e;
+  color: white;
+}
+.btn-stop {
+  background: #ef4444;
+  color: white;
+}
+.btn-manual {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.speed-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 13px;
+  color: #6b7280;
+}
+.speed-wrap input {
+  width: 90px;
+}
+.speed-wrap span {
+  font-weight: 600;
+  color: #1a1a1a;
+  min-width: 24px;
+}
+
+/* ── Metrics ────────────────────────────────────────────────────────────── */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.metric {
+  background: white;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e5e7eb;
+}
+.metric .label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.metric .value {
+  font-size: 28px;
+  font-weight: 700;
+}
+.metric .value.green {
+  color: #16a34a;
+}
+.metric .value.blue {
+  color: #2563eb;
+}
+
+/* ── Architecture Banner ────────────────────────────────────────────────── */
+.arch {
+  background: #1a1a2e;
+  color: white;
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.arch-label {
+  font-size: 12px;
+  color: #6b7280;
+}
+.arch-node {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.arrow {
+  color: #6b7280;
+  font-size: 18px;
+}
+
+.n-monitor {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.n-decision {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+.n-notify {
+  background: #dcfce7;
+  color: #15803d;
+}
+.n-user {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.product-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+.product-row:last-child {
+  border-bottom: none;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.dot-watch {
+  background: #3b82f6;
+}
+.dot-alert {
+  background: #22c55e;
+}
+.dot-checking {
+  background: #f59e0b;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.p-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.p-sub {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.p-price {
+  font-size: 15px;
+  font-weight: 700;
+  text-align: right;
+}
+.p-diff {
+  font-size: 11px;
+  text-align: right;
+}
+
+.price-down {
+  color: #16a34a;
+}
+.price-up {
+  color: #ef4444;
+}
+.price-flat {
+  color: #374151;
+}
+
+/* ── Percepts ───────────────────────────────────────────────────────────── */
+.percept {
+  background: #f9fafb;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.plabel {
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 2px;
+}
+.pval {
+  font-size: 14px;
+  font-family: monospace;
+  color: #1a1a1a;
+}
+
+.pval.alert-yes {
+  color: #16a34a;
+  font-weight: 700;
+}
+.pval.alert-no {
+  color: #6b7280;
+}
+
+/* ── Reasoning box ──────────────────────────────────────────────────────── */
+.reasoning {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #4c1d95;
+  line-height: 1.7;
+  min-height: 80px;
+  font-style: italic;
+}
+
+/* ── Agent log ──────────────────────────────────────────────────────────── */
+.log-area {
+  height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.log-entry {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+}
+.log-t {
+  color: #9ca3af;
+  font-family: monospace;
+  flex-shrink: 0;
+}
+.log-m {
+  color: #374151;
+}
+.log-m.alert {
+  color: #16a34a;
+  font-weight: 600;
+}
+.log-m.thinking {
+  color: #7c3aed;
+}
+.log-m.system {
+  color: #1d4ed8;
+}
+
+/* ── Notifications ──────────────────────────────────────────────────────── */
+.notif-area {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.no-notif {
+  font-size: 13px;
+  color: #9ca3af;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.notif {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.notif-icon {
+  font-size: 18px;
+}
+.notif-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #15803d;
+}
+.notif-sub {
+  font-size: 12px;
+  color: #4b5563;
+  margin-top: 2px;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Price Hunter Agent — Live Demo</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+
+    <header>
+      <h1>🤖 Price Hunter Agent — Live Demo</h1>
+      <span class="badge badge-stopped" id="status-badge">Stopped</span>
+    </header>
+
+    <main>
+
+      <!-- ── Controls ─────────────────────────────────────────────────── -->
+      <div class="controls">
+        <button class="btn-start" id="btn-start" onclick="startAgent()">▶ Start Agent</button>
+        <button class="btn-stop"  id="btn-stop"  onclick="stopAgent()" disabled>■ Stop</button>
+        <button class="btn-manual" onclick="triggerManualAlert()">🔔 Trigger Alert</button>
+        <div class="speed-wrap">
+          Speed:
+          <input type="range" min="1" max="6" value="3" id="speed-slider" oninput="setSpeed(this.value)" />
+          <span id="speed-val">3s</span>
+        </div>
+      </div>
+
+      <!-- ── Metrics ──────────────────────────────────────────────────── -->
+      <div class="metrics">
+        <div class="metric">
+          <div class="label">Checks performed</div>
+          <div class="value blue" id="m-checks">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">Alerts fired</div>
+          <div class="value green" id="m-alerts">0</div>
+        </div>
+        <div class="metric">
+          <div class="label">Estimated savings</div>
+          <div class="value green" id="m-savings">$0.00</div>
+        </div>
+      </div>
+
+      
+
+      <!-- ── Products + Percepts ──────────────────────────────────────── -->
+      <div class="two-col">
+        <div class="card">
+          <h3>Monitored Products</h3>
+          <div id="product-list"></div>
+        </div>
+        <div class="card">
+          <h3>Current Percepts — Monitoring Agent</h3>
+          <div class="percept"><div class="plabel">Product</div>      <div class="pval" id="p-product">—</div></div>
+          <div class="percept"><div class="plabel">Platform</div>     <div class="pval" id="p-platform">—</div></div>
+          <div class="percept"><div class="plabel">Observed price</div><div class="pval" id="p-price">—</div></div>
+          <div class="percept"><div class="plabel">Target price</div> <div class="pval" id="p-target">—</div></div>
+          <div class="percept" style="margin-bottom:0">
+            <div class="plabel">Decision Agent output</div>
+            <div class="pval" id="p-decision">awaiting percept…</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Reasoning + Log ──────────────────────────────────────────── -->
+      <div class="two-col">
+        <div class="card">
+          <h3>Decision Agent — Reasoning</h3>
+          <div class="reasoning" id="reasoning-box">
+            Agent is idle. Start monitoring to see reasoning here.
+          </div>
+        </div>
+        <div class="card">
+          <h3>Agent Log</h3>
+          <div class="log-area" id="log-area"></div>
+        </div>
+      </div>
+
+      <!-- ── Notifications ────────────────────────────────────────────── -->
+      <div class="card">
+        <h3>Notification System — Alerts Sent to User</h3>
+        <div class="notif-area" id="notif-area">
+          <div class="no-notif" id="no-notif-msg">
+            No alerts fired yet. Agent will notify you when a target price is hit.
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <script src="./index.js"></script>
+
+  </body>
+</html>
